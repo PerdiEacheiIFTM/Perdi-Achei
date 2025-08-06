@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perdi & Achei - Achados e Perdidos IFTM</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <header>
+    <h1>Perdi & Achei IFTM</h1>
+    <p>Um jeito fácil de encontrar e devolver objetos perdidos na escola!</p>
+    <nav>
+      <a href="#perdi">Perdi um item</a>
+      <a href="#achei">Achei um item</a>
+      <a href="#itens">Itens recentes</a>
+    </nav>
+  </header>
+
+  <main>
+
+  
+    <section id="perdi">
+      <h2>Registrar item perdido</h2>
+      <form id="formPerdido">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="text" id="turma" placeholder="Turma" required>
+        <input type="text" id="objeto" placeholder="Nome do objeto" required>
+        <input type="text" id="categoria" placeholder="Categoria (mochila, caderno...)" required>
+        <textarea id="descricao" placeholder="Descrição do item" required></textarea>
+        <input type="date" id="data" required>
+        <input type="text" id="local" placeholder="Último local visto" required>
+        <button type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+
+   
+   <form id="formAchado">
+  <h2>Formulário - Achei um Iten</h2>
+
+  <label for="nomeAchado">Seu nome:</label>
+  <input type="text" id="nomeAchado" required><br>
+
+  <label for="objetoAchado">O que você achou?</label>
+  <input type="text" id="objetoAchado" required><br>
+
+  <label for="localAchado">Onde você achou?</label>
+  <input type="text" id="localAchado" required><br>
+
+  <label for="descricaoAchado">Descrição do objeto:</label><br>
+  <textarea id="descricaoAchado" rows="3" required></textarea><br>
+
+  <button type="submit">Enviar</button>
+</form>
+<section id="itens-perdidos">
+  <h2>Itens Perdidos Recentemente</h2>
+  <ul>
+    <li><strong>Chave</strong> — última vez vista na sala 104.</li>
+    <li><strong>Estojo azul</strong> — perdido no corredor.</li>
+    <li><strong>Mochila preta</strong> — esquecida no pátio.</li>
+  </ul>
+</section>
+  </main>
+
+  <!-- Scripts JavaScript -->
+ <script>
+  function enviarPerdido(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const turma = document.getElementById("turma").value;
+    const objeto = document.getElementById("objeto").value;
+    const categoria = document.getElementById("categoria").value;
+    const descricao = document.getElementById("descricao").value;
+    const data = document.getElementById("data").value;
+    const local = document.getElementById("local").value;
+
+    const mensagem = "Item Perdido%0A" +
+      "Nome: " + nome + "%0A" +
+      "Turma: " + turma + "%0A" +
+      "Objeto: " + objeto + "%0A" +
+      "Categoria: " + categoria + "%0A" +
+      "Descrição: " + descricao + "%0A" +
+      "Data da perda: " + data + "%0A" +
+      "Último local visto: " + local;
+
+    const link = "https://wa.me/5534999480921?text=" + mensagem;
+    window.open(link, "_blank");
+  }
+
+  function enviarAchado(event) {
+    event.preventDefault();
+
+    const nomeAchado = document.getElementById("nomeAchado").value;
+
+    const mensagem = "Item Encontrado%0A" +
+      "Nome de quem achou: " + nomeAchado;
+
+    const link = "https://wa.me/5534999480921?text=" + mensagem;
+    window.open(link, "_blank");
+  }
+
+  document.getElementById("formPerdido").addEventListener("submit", enviarPerdido);
+  document.getElementById("formAchado").addEventListener("submit", enviarAchado);
+function enviarAchado(event) {
+  event.preventDefault();
+
+  const nomeAchado = document.getElementById("nomeAchado").value;
+  const objetoAchado = document.getElementById("objetoAchado").value;
+  const localAchado = document.getElementById("localAchado").value;
+  const descricaoAchado = document.getElementById("descricaoAchado").value;
+
+  const mensagem = "Item Encontrado%0A" +
+    "Nome de quem achou: " + nomeAchado + "%0A" +
+    "Objeto: " + objetoAchado + "%0A" +
+    "Local onde foi achado: " + localAchado + "%0A" +
+    "Descrição: " + descricaoAchado;
+
+  const link = "https://wa.me/5534999480921?text=" + encodeURIComponent(mensagem);
+  window.open(link, "_blank");
+}
+</script>
+</body>
+</html>
